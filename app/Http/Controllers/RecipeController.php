@@ -23,10 +23,15 @@ class RecipeController extends Controller
 
     public function store(Request $request) {
 
-        $recipe = auth()->user()->recipes()->create($request->validate($this->rules()));
-
-        return redirect()->route('recipes.index')->with('success', "Recipe {$recipe->name} created successfully");
+        $validated = $request->validate($this->rules());
+        if ($request->hasFile('image')) {
+        $validated['image'] = $request->file('image')->store('recipes', 'public');
     }
+
+        $recipe = auth()->user()->recipes()->create($validated);
+
+        return redirect()->route('recipes.index')->with('success', "Recipe {$recipe->title} created successfully");
+}
 
     public function show(Recipe $recipe) {
 
@@ -65,7 +70,7 @@ class RecipeController extends Controller
             'instructions' => 'required|string',
             'cooking_time' => 'required|integer|min:1',
             'difficulty' => 'required|in:easy,medium,hard',
-            'image' => 'required|image|max:2048'
+            'image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048'
         ];
     }
 }
