@@ -1,51 +1,63 @@
 <x-layouts.app title="Recipe Details">
-    <h1>Recipe Details</h1>
 
-    <p>
-        <strong>ID:</strong>
-        {{ $recipe->id }}
-    </p>
+    <div class="recipe-details-container">
 
-    <p>
-        <strong>Title:</strong>
-        {{ $recipe->title }}
-    </p>
+        <a href="{{ route('recipe.index') }}" class="back-link">
+            &larr; Back to Recipes
+        </a>
 
-    <p>
-        <strong>Description:</strong>
-        {{ $recipe->description }}
-    </p>
+        <div class="recipe-details-card">
+            @if($recipe->image)
+                <img
+                    src="{{ asset('storage/' . $recipe->image) }}"
+                    alt="{{ $recipe->title }}"
+                    class="recipe-details-image"
+                >
+            @endif
 
-    <p>
-        <strong>Ingredients:</strong>
-        {{ $recipe->ingredients }}
-    </p>
+            <div class="recipe-details-content">
+                <div class="recipe-heading">
+                    <h1>{{ $recipe->title }}</h1>
+                    <p>{{ $recipe->description }}</h1>
+                </div>
 
-    <p>
-        <strong>Instructions:</strong>
-        {{ $recipe->instructions }}
-    </p>
+                <div class="recipe-meta">
+                    <div class="meta-item">
+                        <span>Cooking Time</span>
+                        <strong>{{ $recipe->cooking_time }} minutes</strong>
+                    </div>
 
-    <p>
-        <strong>Cooking-Time:</strong>
-        {{ $recipe->cooking_time }}
-    </p>
+                    <div class="meta-item">
+                        <span>Difficulty</span>
+                        <strong>{{ ucfirst($recipe->difficulty) }}</strong>
+                    </div>
 
-    <p>
-        <strong>Difficulty:</strong>
-        {{ $recipe->difficulty }}
-    </p>
+                    <div class="meta-item">
+                        <span>Recipe ID</span>
+                        <strong>#{{ $recipe->id}}</strong>
+                    </div>
+                </div>
 
-    <p>
-        <strong>Image:</strong>
-        @if($recipe->image)
-            <img src="{{ asset('storage/' . $recipe->image) }}"
-                 alt="{{ $recipe->title }}"
-                 class="recipe-image">
-        @endif
-    </p>
+                <div class="recipe-section">
+                    <h2>Cooking Instructions</h2>
 
-    <a href="{{ route('recipe.edit', $recipe) }}" class="btn">Edit Recipe</a>
+                    <p class="recipe-text">
+                        {{ $recipe->instructions }}
+                    </p>
+                </div>
 
-    <a href="{{ route('recipe.index') }}">Back to recipes</a>
+                <div class="recipe-detail-actions">
+                    <a href="{{ route('recipe.edit', $recipe) }}" class="edit-btn">
+                        Edit Recipe
+                    </a>
+
+                    <x-delete-form :action="route('recipe.destroy', $recipe)" />
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
 </x-layouts.app>
