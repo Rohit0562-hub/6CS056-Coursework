@@ -402,3 +402,151 @@ th, td {
         flex-wrap: wrap;
     }
 }
+
+
+/* Main container */
+.edit-recipe-container {
+    max-width: 850px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+/* Main card */
+.edit-recipe-card {
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
+}
+
+/* Header */
+.edit-recipe-header {
+    margin-bottom: 25px;
+}
+
+.edit-recipe-header h1 {
+    font-size: 28px;
+    color: #1f2937;
+    margin-bottom: 8px;
+}
+
+.edit-recipe-header p {
+    color: #777;
+    font-size: 14px;
+}
+
+/* Form groups */
+.recipe-form .form-group {
+    margin-bottom: 22px;
+}
+
+.recipe-form label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #374151;
+}
+
+.recipe-form input:not([type="file"]),
+.recipe-form textarea,
+.recipe-form select {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 15px;
+    box-sizing: border-box;
+}
+
+.recipe-form textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.recipe-form input:focus,
+.recipe-form textarea:focus,
+.recipe-form select:focus {
+    outline: none;
+    border-color: #2563eb;
+}
+
+/* Current image */
+.current-image {
+    margin-bottom: 15px;
+}
+
+.current-image p {
+    color: #666;
+    font-size: 14px;
+}
+
+.edit-image-preview {
+    width: 220px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+}
+
+.form-hint {
+    font-size: 12px;
+    color: #777;
+    margin-top: 8px;
+}
+
+/* Validation errors */
+.recipe-form .error {
+    color: #dc2626;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+/* Form buttons */
+.edit-form-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+}
+
+.cancel-btn,
+.update-btn {
+    padding: 11px 20px;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.cancel-btn {
+    background: #e5e7eb;
+    color: #374151;
+}
+
+.update-btn {
+    background: #2563eb;
+    color: white;
+    border: none;
+}
+
+.cancel-btn:hover {
+    background: #d1d5db;
+}
+
+.update-btn:hover {
+    background: #1d4ed8;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .edit-recipe-card {
+        padding: 20px;
+    }
+
+    .edit-form-actions {
+        gap: 12px;
+    }
+}
