@@ -4,14 +4,13 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Recipe;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
 
 class RecipeController extends Controller
 {
     public function index() {
 
-        $recipes = auth()->user()->role === 'admin' ? Recipe::all() : auth()->user()->recipes;
+        $recipes = auth()->user()->role === 'admin' ? Recipe::with('user')->latest()->get() : auth()->user()->recipes;
 
         return view('recipe.index', compact('recipes'));
     }
@@ -30,7 +29,7 @@ class RecipeController extends Controller
 
         $recipe = auth()->user()->recipes()->create($validated);
 
-        return redirect()->route('recipes.index')->with('success', "Recipe {$recipe->title} created successfully");
+        return redirect()->route('recipe.index')->with('success', "Recipe {$recipe->title} created successfully");
 }
 
     public function show(Recipe $recipe) {
@@ -49,12 +48,20 @@ class RecipeController extends Controller
     public function update (Recipe $recipe, Request $request) {
         Gate::authorize('manage-recipe', $recipe);
 
-        $recipe->update($request->validate($this->rules()));
+        $validated = $request->validate($this->rules());
+
+        if ($request->hasFile('image')){
+            $validated['image'] = $request->file('image')->store('recipes', 'public');
+        } else {
+            unset($validated['image']);
+        }
+
+        $recipe->update($validated);
 
         return redirect()->route('recipe.show', $recipe)->with('success', 'Recipe updated successfully');
     }
 
-    public function destroy(Request $request, Recipe $recipe) {
+    public function destroy(Recipe $recipe) {
         Gate::authorize('manage-recipe', $recipe);
 
         $recipe->delete();

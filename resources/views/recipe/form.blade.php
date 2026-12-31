@@ -1,3 +1,6 @@
+@php
+    $recipe = $recipe ?? new \App\Models\Recipe;
+@endphp
 <x-form-input name="title" label="Title" :value="$recipe->title" />
 <x-form-textarea name="description" label="Description" :value="$recipe->description" />
 <x-form-input name="ingredients" label="Ingredients" :value="$recipe->ingredients" />
@@ -20,7 +23,7 @@
     <label for="image">Recipe Image</label>
 
     <input type="file" name="image" id="image" accept="image/*"> 
-    @error
+    @error('image')
         <p class="error">{{ $message }}</p>
     @enderror
 </div>

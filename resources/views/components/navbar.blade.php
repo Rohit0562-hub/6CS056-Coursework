@@ -1,5 +1,5 @@
 <nav class="navbar">
-    <a href="{{ url('/') }}" class="brand">Recipe Managment System</a>
+    <a href="{{ url('/') }}" class="brand">Recipe Management System</a>
 
     <div>
         
