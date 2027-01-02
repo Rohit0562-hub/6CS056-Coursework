@@ -14,6 +14,8 @@ Route::get('/', function () {
 Route::middleware('auth')->group(function() {
     Route::resource('recipe', RecipeController::class);
 
+    Route::get('recipe/data', [RecipeController::class, 'data'])->name('recipe.data');
+
     Route::post('/logout', [AuthController::class, 'logout'])->name('users.logout');
 });
 

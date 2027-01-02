@@ -8,7 +8,13 @@
             <a href="{{ route('recipe.create') }}" class="btn">Create Recipe</a>
         </div>
 
-        <div class="recipe-grid">
+        <div class="search-controls">
+            <label for="recipe-search">Search recipes</label>
+            <input class="search-input" type="search" id="recipe-search" name="search" placeholder="Search recipes...">
+            <button type="button" id="search-button" class="btn">Search</button>
+        </div>
+
+        <div id="recipe-body" class="recipe-grid">
 
             @forelse($recipes as $recipe)
 
@@ -67,5 +73,7 @@
         </div>
 
     </div>
+
+    <div id="recipe-pagination" class="pagination-controls"></div>
 
 </x-layouts.app>
