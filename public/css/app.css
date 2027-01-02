@@ -550,3 +550,102 @@ th, td {
         gap: 12px;
     }
 }
+
+
+/* Navigation bar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    background: #1f2937;
+    padding: 15px 25px;
+
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Brand name */
+.brand {
+    color: white;
+    font-size: 21px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.brand:hover {
+    color: #dbeafe;
+}
+
+/* Right side navigation */
+.navbar-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+/* Welcome text */
+.welcome-text {
+    color: white;
+    font-size: 14px;
+}
+
+/* Navigation links */
+.nav-link {
+    color: #e5e7eb;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.nav-link:hover {
+    color: white;
+    text-decoration: underline;
+}
+
+/* Logout button */
+.logout-btn {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 9px 17px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.logout-btn:hover {
+    background: #1d4ed8;
+}
+
+/* Register button */
+.register-btn {
+    background: #2563eb;
+    color: white;
+    padding: 9px 17px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.register-btn:hover {
+    background: #1d4ed8;
+}
+
+/* Remove default form spacing */
+.navbar form {
+    margin: 0;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 600px) {
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+        align-items: flex-start;
+    }
+
+    .navbar-right {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+}

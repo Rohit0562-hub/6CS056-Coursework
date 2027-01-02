@@ -6,7 +6,9 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\RecipeController;
 
 Route::get('/', function () {
-    return view('welcome');
+    return auth()->check()
+        ? redirect()->route('recipe.index')
+        : redirect()->route('login');
 });
 
 Route::middleware('auth')->group(function() {

@@ -1,23 +1,25 @@
 <nav class="navbar">
     <a href="{{ url('/') }}" class="brand">Recipe Management System</a>
 
-    <div>
+    <div class="navbar-right">
         
     @auth
 
-        <span>Welcome {{ auth()->user()->name }}</span>
+        <a href="{{ route('recipe.index') }}" class="nav-link">Recipes</a>
+
+        <span class="welcome-text">Welcome {{ auth()->user()->name }}</span>
 
         <form action="{{ route('users.logout') }}" method="POST">
             @csrf
 
-            <button type="submit" class="btn">Logout</button>
+            <button type="submit" class="logout-btn">Logout</button>
         </form>
     @endauth
 
     @guest
-        <a href="{{ route('login') }}">Login</a>
+        <a href="{{ route('login') }}" class="nav-link">Login</a>
         
-        <a href="{{ route('users.register') }}">Register</a>
+        <a href="{{ route('users.register') }}" class="register-btn">Register</a>
     @endguest
     
     </div>
